@@ -1,23 +1,34 @@
-# CLEVER: Covariate Adjustment for Binary Outcomes in Randomized Trials
+# CLEVER <a href="https://fl81224.github.io/CLEVER/"><img src="man/figures/logo.png" align="right" height="142" alt="CLEVER website" /></a>
+
+**Covariate Adjustment for Binary Outcomes in Randomized Clinical Trials**
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/fl81224/CLEVER/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/fl81224/CLEVER/actions/workflows/R-CMD-check.yaml)
+[![Website](https://github.com/fl81224/CLEVER/actions/workflows/pkgdown.yaml/badge.svg)](https://fl81224.github.io/CLEVER/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 <!-- badges: end -->
 
-**CLEVER** (**C**alibrated **LE**verage-based **V**ariance **E**stimato**R**) provides small-sample- and model-robust covariate-adjusted estimation and inference for marginal risk differences with binary outcomes in two-arm randomized clinical trials.
+**CLEVER** (**C**alibrated **LE**verage-based **V**ariance **E**stimato**R**) is an R package for covariate-adjusted estimation and inference of marginal risk differences with binary endpoints in two-arm randomized clinical trials, aligned with the [2023 FDA Guidance on Adjusting for Covariates](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/adjusting-covariates-randomized-clinical-trials-drugs-and-biological-products) and the [ICH E9(R1) Estimand Addendum](https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf).
 
-Aligned with the [2023 FDA Guidance on Adjusting for Covariates in Randomized Clinical Trials](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/adjusting-covariates-randomized-clinical-trials-drugs-and-biological-products) and the [ICH E9(R1) Estimand Addendum](https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf), `CLEVER` addresses two common challenges in clinical trial practice:
+Documentation & interactive tutorials: **<https://fl81224.github.io/CLEVER/>**
 
-1. **Finite-sample & model-robust uncertainty quantification**: Pairs familiar logistic G-computation point estimation with sample-leverage residual calibration (`CLEVER`), preventing small-sample variance underestimation and Type I error inflation without assuming the working logistic model is correctly specified.
-2. **Conservative handling of informative missingness (MAR / MNAR)**: Integrates covariate adjustment with **placebo-washout multiple imputation** (`clever_mi()`), imputing missing responses from the observed control-arm distribution and pooling via Rubin's rules to guard against overstating treatment efficacy.
-3. **Unified benchmarking interface**: Implements `CLEVER` alongside seven widely used unadjusted, model-based, and model-robust estimators under a single consistent API.
+---
+
+## When to Use `CLEVER`: Three Clinical Trial Workflows
+
+Each workflow has a self-contained **5-minute tutorial** that can be run directly without reading the full methodological paper first:
+
+| Clinical Trial Scenario | Practical Value for Trial Statisticians | Entry Function | 5-Minute Tutorial |
+|:---|:---|:---|:---|
+| **1. Complete Binary Outcomes** | Obtain covariate-adjusted marginal event probabilities (`p0`, `p1`) and risk differences (`p1 - p0`) with model-robust inference | `clever()` | [Tutorial 1: Complete Outcomes](https://fl81224.github.io/CLEVER/articles/complete-outcomes.html) |
+| **2. Small-Sample Early-Phase Trials** | Protect against finite-sample variance underestimation ($n = 40\text{--}100$) via leverage calibration and benchmark 8 competing estimators side by side | `clever(..., methods = "all")` | [Tutorial 2: Small-Sample Trials](https://fl81224.github.io/CLEVER/articles/small-sample-trials.html) |
+| **3. Missing Binary Outcomes (MAR / MNAR)** | Conduct conservative ICH E9(R1)-aligned sensitivity analyses combining covariate adjustment with **placebo-washout multiple imputation** and Rubin's rules | `clever_mi()` | [Tutorial 3: Missing Outcomes & Placebo-Washout MI](https://fl81224.github.io/CLEVER/articles/missing-outcomes-washout.html) |
 
 ---
 
 ## Installation
 
-Install `CLEVER` directly from GitHub using `remotes`:
+Install `CLEVER` from GitHub using `remotes`:
 
 ```r
 # install.packages("remotes")
@@ -28,7 +39,7 @@ remotes::install_github("fl81224/CLEVER")
 
 ## Quick Start
 
-`CLEVER` ships with two simulated two-arm randomized trial datasets (`n = 200` participants with baseline `body_weight` and `female` covariates):
+`CLEVER` includes two simulated two-arm randomized trial datasets (`n = 200` participants with baseline `body_weight` and `female` covariates):
 
 - `dataset_complete`: Fully observed binary outcomes (`0` missing values).
 - `dataset_incomplete`: The same trial with `33` missing binary outcomes (`20` in control, `13` in active treatment).
@@ -73,9 +84,7 @@ print(fit_mi)
 #> 2 CLEVER 0.4207279 0.5371652 0.1164373 0.04268026  0.03278555 0.2000891 0.006369439
 ```
 
-### 3. Comparing All Competing Methods (`methods = "all"`)
-
-Pass `methods = "all"` (or any subset of method names) to compare `CLEVER` against existing approaches on the same dataset:
+### 3. Benchmarking All Competing Methods (`methods = "all"`)
 
 ```r
 fit_all <- clever(
@@ -97,12 +106,6 @@ print(fit_all)
 #> 7 RobinCar 0.4263466 0.5341031 0.10775654 0.03413035  0.04086228 0.1746508 0.0015928888
 #> 8     TMLE 0.4239570 0.5368518 0.11289475 0.03631580  0.04171709 0.1840724 0.0018791553
 #> 9   CLEVER 0.4263466 0.5341031 0.10775654 0.03467098  0.03980267 0.1757104 0.0018837402
-```
-
-You can also run the built-in package demonstration from any R session via:
-
-```r
-demo("clever", package = "CLEVER", ask = FALSE)
 ```
 
 ---
@@ -135,7 +138,7 @@ Both `clever()` and `clever_mi()` return a tidy `data.frame` with one row per re
 | `conf.low`, `conf.high` | Two-sided confidence interval limits (default `conf.level = 0.95`) |
 | `p.value` | Two-sided Wald $p$-value testing zero risk difference (empirical tail probability for `Boot_P`) |
 
-See `?clever`, `?clever_mi`, and `?dataset_complete` for full documentation.
+See `?clever`, `?clever_mi`, and `?dataset_complete` (or the [online Reference manual](https://fl81224.github.io/CLEVER/reference/index.html)) for full documentation.
 
 ---
 

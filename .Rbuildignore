@@ -3,5 +3,7 @@
 ^LICENSE\.md$
 ^README\.md$
 ^_pkgdown\.yml$
+^vignettes$
+^docs$
 ^.*\.Rproj$
 ^\.Rproj\.user$
