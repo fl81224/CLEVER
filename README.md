@@ -17,21 +17,18 @@ Aligned with the [2023 FDA Guidance on Adjusting for Covariates in Randomized Cl
 
 ## Installation
 
-Install the latest source release directly in R (no extra helper packages required, after installing CRAN dependencies `mice`, `PSweight`, `RobinCar`, `sandwich`, and `tmle`):
+Install `CLEVER` directly in R (automatically installs any missing CRAN dependencies first):
 
 ```r
+deps <- c("mice", "PSweight", "RobinCar", "sandwich", "tmle")
+if (length(missing_deps <- setdiff(deps, rownames(installed.packages())))) {
+  install.packages(missing_deps)
+}
 install.packages(
   "https://github.com/fl81224/CLEVER/releases/download/v0.1.2/CLEVER_0.1.2.tar.gz",
   repos = NULL,
   type  = "source"
 )
-```
-
-Or install the development version (along with dependencies automatically) via `remotes`:
-
-```r
-# install.packages("remotes")
-remotes::install_github("fl81224/CLEVER")
 ```
 
 ---
