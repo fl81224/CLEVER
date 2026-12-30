@@ -1,0 +1,16 @@
+citHeader("To cite CLEVER in publications, please use:")
+
+bibentry(
+  bibtype = "Misc",
+  title   = "Covariate Adjustment for Binary Outcomes in Randomized Clinical Trials",
+  author  = c(
+    person("Fangzhi", "Luo"),
+    person("Jared C.", "Christensen"),
+    person("Anindita", "Banerjee"),
+    person("Wayne A.", "Wisemandle"),
+    person("Shuai", "Wang")
+  ),
+  year    = "2026",
+  note    = "R package CLEVER version 0.1.2",
+  url     = "https://github.com/fl81224/CLEVER"
+)
