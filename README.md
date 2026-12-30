@@ -1,7 +1,7 @@
-# CLEVER <a href="https://fl81224.github.io/CLEVER/"><img src="man/figures/logo.png" align="right" height="138" alt="CLEVER website" /></a>
+# CLEVER <img src="man/figures/logo.png" align="right" height="138" alt="CLEVER logo" />
 
 <!-- badges: start -->
-[![Website](https://img.shields.io/badge/docs-pkgdown-2B5C8F.svg)](https://fl81224.github.io/CLEVER/)
+[![Tutorials](https://img.shields.io/badge/guides-5--min_tutorials-2B5C8F.svg)](#five-minute-guides)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 <!-- badges: end -->
 
@@ -59,11 +59,11 @@ clever_mi(
 
 ## Five-Minute Guides
 
-Short, copy-pasteable walkthroughs on the [documentation website](https://fl81224.github.io/CLEVER/)—no need to read the methodological paper first:
+Short, copy-pasteable walkthroughs with code, outputs, and plots—no need to read the methodological paper first:
 
-- **[Complete binary outcomes](https://fl81224.github.io/CLEVER/articles/complete-outcomes.html)** — obtaining marginal event probabilities, risk differences, custom confidence levels, and forest plots.
-- **[Small-sample early-phase trials ($n \approx 50$)](https://fl81224.github.io/CLEVER/articles/small-sample-trials.html)** — why standard asymptotic SEs tend to underestimate uncertainty in small samples, and how to benchmark all 8 methods side by side.
-- **[Missing outcomes & placebo-washout sensitivity analysis](https://fl81224.github.io/CLEVER/articles/missing-outcomes-washout.html)** — comparing complete-case analysis against ICH E9(R1)-aligned control-based multiple imputation.
+- **[Complete binary outcomes](tutorials/complete-outcomes.md)** — obtaining marginal event probabilities, risk differences, custom confidence levels, and forest plots.
+- **[Small-sample early-phase trials ($n \approx 50$)](tutorials/small-sample-trials.md)** — why standard asymptotic SEs tend to underestimate uncertainty in small samples, and how to benchmark all 8 methods side by side.
+- **[Missing outcomes & placebo-washout sensitivity analysis](tutorials/missing-outcomes-washout.md)** — comparing complete-case analysis against ICH E9(R1)-aligned control-based multiple imputation.
 
 ## Available Estimators (`methods = ...`)
 
@@ -74,7 +74,7 @@ Pass any subset of method names—or `methods = "all"`—to run and compare appr
 - **Model-robust benchmarks** — **`"RobinCar"`** (influence-function SE; Ye et al., 2023), **`"TMLE"`** (targeted maximum likelihood; Moore & van der Laan, 2009), **`"OW"`** (propensity-score overlap weighting; Zeng et al., 2021), and **`"Boot"`** (treatment-stratified bootstrap returning normal `Boot_N` and percentile `Boot_P` intervals; Steingrimsson et al., 2017).
 - **Model-based benchmarks** — **`"Delta"`** (delta-method SE; Ge et al., 2011) and **`"LIU"`** (HC3 sandwich hybrid; Liu & Xi, 2024).
 
-See the [function reference](https://fl81224.github.io/CLEVER/reference/index.html) (or `?clever` and `?clever_mi` in R) for full argument details.
+See the [Function & Dataset Reference](tutorials/reference.md) (or `?clever` and `?clever_mi` in R) for full argument details.
 
 ## Citation
 

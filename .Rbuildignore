@@ -4,6 +4,7 @@
 ^README\.md$
 ^_pkgdown\.yml$
 ^vignettes$
+^tutorials$
 ^docs$
 ^.*\.Rproj$
 ^\.Rproj\.user$
