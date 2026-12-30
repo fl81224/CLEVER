@@ -1,7 +1,7 @@
 # CLEVER: Covariate Adjustment for Binary Outcomes in Randomized Trials <img src="man/figures/logo.png" align="right" height="130" alt="CLEVER logo" />
 
 <!-- badges: start -->
-[![Version](https://img.shields.io/badge/version-0.1.2-2B5C8F.svg)](DESCRIPTION)
+[![Release](https://img.shields.io/github/v/release/fl81224/CLEVER?color=2B5C8F)](https://github.com/fl81224/CLEVER/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 <!-- badges: end -->
 
