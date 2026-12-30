@@ -153,6 +153,10 @@ If you use `CLEVER` in your research or clinical trial analyses, please cite:
 citation("CLEVER")
 ```
 
+## Maintainer
+
+Developed and maintained by **Fangzhi Luo** (<Fangzhi.Luo@uga.edu>), Department of Epidemiology and Biostatistics, University of Georgia, in collaboration with Jared C. Christensen, Anindita Banerjee, Wayne A. Wisemandle, and Shuai Wang.
+
 ## License
 
 This package is released under the [MIT License](LICENSE.md).
