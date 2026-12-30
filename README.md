@@ -22,7 +22,7 @@ Install `CLEVER` directly in R (automatically installs any missing CRAN dependen
 ```r
 deps <- c("mice", "PSweight", "RobinCar", "sandwich", "tmle")
 if (length(missing_deps <- setdiff(deps, rownames(installed.packages())))) {
-  install.packages(missing_deps)
+  install.packages(missing_deps, repos = "https://cloud.r-project.org")
 }
 install.packages(
   "https://github.com/fl81224/CLEVER/releases/download/v0.1.2/CLEVER_0.1.2.tar.gz",
